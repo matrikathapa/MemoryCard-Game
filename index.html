@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#E5DDF5">
+    <title>Memory Quest</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="ambient-decor" aria-hidden="true">
+        <span class="ambient-mark">✦</span>
+        <span class="ambient-mark">◇</span>
+        <span class="ambient-mark">☾</span>
+        <span class="ambient-mark">✧</span>
+    </div>
+    <main class="game-panel">
+        <header class="game-header">
+            <p class="title-ornament" aria-hidden="true"><span>✦</span> <span>◇</span> <span>✧</span></p>
+            <h1>MEMORY QUEST</h1>
+            <p class="subtitle">Collect the treasures. Find the matching pairs.</p>
+        </header>
+
+        <section class="game-hud" aria-label="Game statistics">
+            <div class="hud-stat hud-stat-matches">
+                <span class="hud-icon" aria-hidden="true">◇</span>
+                <p class="hud-label">MATCHES</p>
+                <p class="hud-value count" aria-live="polite">00 / 10</p>
+            </div>
+            <div class="hud-stat hud-stat-moves">
+                <span class="hud-icon" aria-hidden="true">✦</span>
+                <p class="hud-label">MOVES</p>
+                <p class="hud-value moves-value" aria-live="polite">00</p>
+            </div>
+            <div class="hud-stat hud-stat-time">
+                <span class="hud-icon" aria-hidden="true">⌛</span>
+                <p class="hud-label">TIME</p>
+                <p class="hud-value time-value" role="timer" aria-live="off">00:00</p>
+            </div>
+        </section>
+
+        <section class="memory-card">
+        <div class="cards" role="button" tabindex="0" aria-label="Treasure card" aria-pressed="false" data-value="treasureChest">
+            <img class="front-view" src="./01-golden-treasure-chest.png" alt="Golden-Treasure-Chest">
+            <img class="back-view" src="./cute_pastel_background.png" alt="">
+        </div>
+        <div class="cards" role="button" tabindex="0" aria-label="Treasure card" aria-pressed="false" data-value="magicPotion">
+            <img class="front-view" src="./02-purple-magical-potion.png" alt="Purple-Magic-Potion">
+            <img class="back-view" src="./cute_pastel_background.png" alt="">
+        </div>
+        <div class="cards" role="button" tabindex="0" aria-label="Treasure card" aria-pressed="false" data-value="blueCrystal">
+            <img class="front-view" src="./03-blue-crystal.png" alt="Blue-Crystal">
+            <img class="back-view" src="./cute_pastel_background.png" alt="">
+        </div>
+        <div class="cards" role="button" tabindex="0" aria-label="Treasure card" aria-pressed="false" data-value="goldenKey">
+            <img class="front-view" src="./04-golden-key.png" alt="Golden-Key">
+            <img class="back-view" src="./cute_pastel_background.png" alt="">
+        </div>
+        <div class="cards" role="button" tabindex="0" aria-label="Treasure card" aria-pressed="false" data-value="heartGem">
+            <img class="front-view" src="./05-pink-heart-gem.png" alt="Pink-Heart-Gem">
+            <img class="back-view" src="./cute_pastel_background.png" alt="">
+        </div>
+        <div class="cards" role="button" tabindex="0" aria-label="Treasure card" aria-pressed="false" data-value="spellbook">
+            <img class="front-view" src="./06-enchanted-spellbook.png" alt="Enchanted-Spellbook">
+            <img class="back-view" src="./cute_pastel_background.png" alt="">
+        </div>
+        <div class="cards" role="button" tabindex="0" aria-label="Treasure card" aria-pressed="false" data-value="crescentMoon">
+            <img class="front-view" src="./07-crescent-moon.png" alt="Crescent-Moon">
+            <img class="back-view" src="./cute_pastel_background.png" alt="">
+        </div>
+        <div class="cards" role="button" tabindex="0" aria-label="Treasure card" aria-pressed="false" data-value="magicWand">
+            <img class="front-view" src="./08-magic-wand.png" alt="Magic-Wand">
+            <img class="back-view" src="./cute_pastel_background.png" alt="">
+        </div>
+        <div class="cards" role="button" tabindex="0" aria-label="Treasure card" aria-pressed="false" data-value="starJewel">
+            <img class="front-view" src="./09-star-shaped-jewel.png" alt="Star-Shaped-Jewel">
+            <img class="back-view" src="./cute_pastel_background.png" alt="">
+        </div>
+        <div class="cards" role="button" tabindex="0" aria-label="Treasure card" aria-pressed="false" data-value="fantasyCrown">
+            <img class="front-view" src="./10-tiny-fantasy-crown.png" alt="Tiny-Fantasy-Crown">
+            <img class="back-view" src="./cute_pastel_background.png" alt="">
+        </div>
+
+
+
+        <div class="cards" role="button" tabindex="0" aria-label="Treasure card" aria-pressed="false" data-value="treasureChest">
+            <img class="front-view" src="./01-golden-treasure-chest.png" alt="Golden-Treasure-Chest">
+            <img class="back-view" src="./cute_pastel_background.png" alt="">
+        </div>
+        <div class="cards" role="button" tabindex="0" aria-label="Treasure card" aria-pressed="false" data-value="magicPotion">
+            <img class="front-view" src="./02-purple-magical-potion.png" alt="Purple-Magic-Potion">
+            <img class="back-view" src="./cute_pastel_background.png" alt="">
+        </div>
+        <div class="cards" role="button" tabindex="0" aria-label="Treasure card" aria-pressed="false" data-value="blueCrystal">
+            <img class="front-view" src="./03-blue-crystal.png" alt="Blue-Crystal">
+            <img class="back-view" src="./cute_pastel_background.png" alt="">
+        </div>
+        <div class="cards" role="button" tabindex="0" aria-label="Treasure card" aria-pressed="false" data-value="goldenKey">
+            <img class="front-view" src="./04-golden-key.png" alt="Golden-Key">
+            <img class="back-view" src="./cute_pastel_background.png" alt="">
+        </div>
+        <div class="cards" role="button" tabindex="0" aria-label="Treasure card" aria-pressed="false" data-value="heartGem">
+            <img class="front-view" src="./05-pink-heart-gem.png" alt="Pink-Heart-Gem">
+            <img class="back-view" src="./cute_pastel_background.png" alt="">
+        </div>
+        <div class="cards" role="button" tabindex="0" aria-label="Treasure card" aria-pressed="false" data-value="spellbook">
+            <img class="front-view" src="./06-enchanted-spellbook.png" alt="Enchanted-Spellbook">
+            <img class="back-view" src="./cute_pastel_background.png" alt="">
+        </div>
+        <div class="cards" role="button" tabindex="0" aria-label="Treasure card" aria-pressed="false" data-value="crescentMoon">
+            <img class="front-view" src="./07-crescent-moon.png" alt="Crescent-Moon">
+            <img class="back-view" src="./cute_pastel_background.png" alt="">
+        </div>
+        <div class="cards" role="button" tabindex="0" aria-label="Treasure card" aria-pressed="false" data-value="magicWand">
+            <img class="front-view" src="./08-magic-wand.png" alt="Magic-Wand">
+            <img class="back-view" src="./cute_pastel_background.png" alt="">
+        </div>
+        <div class="cards" role="button" tabindex="0" aria-label="Treasure card" aria-pressed="false" data-value="starJewel">
+            <img class="front-view" src="./09-star-shaped-jewel.png" alt="Star-Shaped-Jewel">
+            <img class="back-view" src="./cute_pastel_background.png" alt="">
+        </div>
+        <div class="cards" role="button" tabindex="0" aria-label="Treasure card" aria-pressed="false" data-value="fantasyCrown">
+            <img class="front-view" src="./10-tiny-fantasy-crown.png" alt="Tiny-Fantasy-Crown">
+            <img class="back-view" src="./cute_pastel_background.png" alt="">
+        </div>
+
+    </section>
+
+        <footer class="game-footer">
+            <button class="restart" type="button">Restart</button>
+        </footer>
+    </main>
+
+    <div class="victory-overlay" hidden>
+        <section class="message victory-panel" role="dialog" aria-modal="true" aria-labelledby="victory-title" aria-describedby="victory-description" tabindex="-1">
+            <p class="victory-ornament" aria-hidden="true">✦　◇　✦</p>
+            <h2 class="victory-title" id="victory-title">QUEST COMPLETED!</h2>
+            <p class="victory-copy" id="victory-description">All treasures discovered. Well played, adventurer!</p>
+            <button class="play-again" type="button">PLAY AGAIN</button>
+        </section>
+    </div>
+    <script src="index.js"></script>
+</body>
+</html>
+

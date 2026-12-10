@@ -1,0 +1,560 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    position: relative;
+    isolation: isolate;
+    min-height: 100vh;
+    min-height: 100svh;
+    width: 100%;
+    overflow-x: hidden;
+    padding: 32px 16px;
+    display: grid;
+    place-items: center;
+    color: #51445f;
+    background-color: #E5DDF5;
+    background-image:
+        radial-gradient(ellipse at 12% 8%, rgba(248, 240, 222, .72) 0, rgba(248, 240, 222, 0) 38%),
+        radial-gradient(ellipse at 88% 18%, rgba(201, 213, 232, .62) 0, rgba(201, 213, 232, 0) 40%),
+        radial-gradient(ellipse at 76% 88%, rgba(242, 220, 229, .68) 0, rgba(242, 220, 229, 0) 42%),
+        linear-gradient(145deg, #E5DDF5 0%, #e8e1f4 48%, #e3e4f0 100%);
+    font-family: Georgia, "Times New Roman", serif;
+}
+
+/* Sparse pixel-like glimmers keep the established fantasy atmosphere. */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: .42;
+    background-image:
+        radial-gradient(circle, rgba(255, 255, 255, .9) 1px, transparent 1.5px),
+        radial-gradient(circle, rgba(185, 168, 217, .58) 1px, transparent 1.5px);
+    background-size: 137px 151px, 193px 179px;
+    background-position: 26px 34px, 89px 103px;
+}
+
+.ambient-decor {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.ambient-mark {
+    position: absolute;
+    display: block;
+    color: #9c83bd;
+    font-family: "Courier New", Courier, monospace;
+    line-height: 1;
+    opacity: .42;
+    text-shadow: 1px 1px 0 rgba(248, 240, 222, .85);
+    animation: gentle-drift 7s ease-in-out infinite;
+}
+
+.ambient-mark:nth-child(1) {
+    top: 19%;
+    left: calc(50% - 488px);
+    font-size: 23px;
+}
+
+.ambient-mark:nth-child(2) {
+    top: 31%;
+    right: calc(50% - 492px);
+    font-size: 21px;
+    animation-delay: -2s;
+}
+
+.ambient-mark:nth-child(3) {
+    bottom: 22%;
+    left: calc(50% - 495px);
+    font-size: 24px;
+    animation-delay: -4s;
+}
+
+.ambient-mark:nth-child(4) {
+    right: calc(50% - 490px);
+    bottom: 17%;
+    font-size: 20px;
+    animation-delay: -1s;
+}
+
+.game-panel {
+    position: relative;
+    z-index: 1;
+    width: min(100%, 860px);
+    padding: 30px 36px 28px;
+    border: 2px solid #B9A8D9;
+    border-radius: 12px;
+    background: #F8F0DE;
+    box-shadow: 0 14px 36px rgba(88, 69, 111, .14), inset 0 0 0 5px rgba(185, 168, 217, .12);
+}
+
+.game-header {
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.title-ornament {
+    margin-bottom: 5px;
+    color: #9c83bd;
+    font-size: 17px;
+    letter-spacing: 9px;
+}
+
+.game-header h1 {
+    color: #51445f;
+    font-family: "Courier New", Courier, monospace;
+    font-size: clamp(1.7rem, 5vw, 2.5rem);
+    font-weight: 700;
+    letter-spacing: .09em;
+    line-height: 1.15;
+    text-shadow: 2px 2px 0 rgba(185, 168, 217, .28);
+}
+
+.subtitle {
+    margin-top: 8px;
+    color: #72647a;
+    font-size: 1rem;
+    line-height: 1.45;
+}
+
+.count {
+    color: #665773;
+    font-size: .95rem;
+}
+
+.game-hud {
+    width: min(100%, 560px);
+    margin: 0 auto 18px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.hud-stat {
+    min-width: 0;
+    padding: 10px 8px 11px;
+    border: 1px solid #cfc1e2;
+    border-radius: 7px;
+    text-align: center;
+    background: #f3edf8;
+    box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .55);
+}
+
+.hud-stat-moves {
+    background: #f8f0de;
+}
+
+.hud-stat-time {
+    background: #f6e9ed;
+}
+
+.hud-icon {
+    display: block;
+    height: 18px;
+    color: #927cae;
+    font-size: 15px;
+    line-height: 1;
+}
+
+.hud-label {
+    margin-top: 3px;
+    color: #796a86;
+    font-family: "Courier New", Courier, monospace;
+    font-size: .68rem;
+    font-weight: 700;
+    letter-spacing: .11em;
+}
+
+.hud-value {
+    margin-top: 4px;
+    color: #51445f;
+    font-family: "Courier New", Courier, monospace;
+    font-size: clamp(1rem, 3vw, 1.35rem);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.1;
+    white-space: nowrap;
+}
+
+.hud-value.count {
+    margin-top: 4px;
+    font-size: clamp(.95rem, 2.8vw, 1.25rem);
+}
+
+.memory-card {
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 12px;
+    padding: 10px 0;
+    perspective: 900px;
+    perspective-origin: center;
+}
+
+.cards {
+    position: relative;
+    min-width: 0;
+    width: 120px;
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+    padding: 8px;
+    border: 2px solid #B9A8D9;
+    border-radius: 3px;
+    background: #eee7f6;
+    box-shadow: 2px 3px 0 rgba(126, 105, 155, .28), inset 0 0 0 2px rgba(255, 255, 255, .72);
+    transform: rotateY(0deg);
+    transform-origin: center;
+    scale: 1;
+    transform-style: preserve-3d;
+    -webkit-transform-style: preserve-3d;
+    transition: transform .42s cubic-bezier(.2, .72, .25, 1), box-shadow .2s ease, border-color .2s ease;
+}
+
+.cards:active {
+    scale: .98;
+}
+
+.cards.flip {
+    transform: rotateY(180deg);
+}
+
+.cards:not(.flip):not(.matched):hover {
+    transform: translateY(-3px);
+    border-color: #a894ca;
+    box-shadow: 2px 6px 0 rgba(126, 105, 155, .22), 0 0 0 2px rgba(255, 255, 255, .45);
+}
+
+/* The back image stays on the reverse face while the CSS frame and sigil sit above it. */
+.cards::before,
+.cards::after {
+    position: absolute;
+    z-index: 3;
+    pointer-events: none;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+.cards::before {
+    content: "";
+    inset: 5px;
+    border: 2px dashed rgba(92, 72, 116, .48);
+}
+
+.cards::after {
+    content: "✦";
+    top: 50%;
+    left: 50%;
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(145, 123, 174, .8);
+    border-radius: 2px;
+    color: #76628f;
+    background: rgba(248, 240, 222, .82);
+    box-shadow: 0 1px 2px rgba(81, 68, 95, .16);
+    font: 700 20px/1 "Courier New", Courier, monospace;
+    transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.cards.matched {
+    border-color: #9fac8c;
+    background: #edf0df;
+    box-shadow: 2px 3px 0 rgba(102, 125, 86, .2), inset 0 0 0 2px rgba(255, 255, 255, .78);
+    cursor: default;
+    animation: matched-pulse .56s ease-out;
+}
+
+.cards.matched .front-view {
+    filter: drop-shadow(0 1px 1px rgba(89, 111, 75, .3));
+}
+
+img {
+    display: block;
+    width: min(100%, 100px);
+    height: auto;
+    image-rendering: pixelated;
+}
+
+.front-view {
+    position: relative;
+    z-index: 1;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    transform: rotateY(180deg);
+}
+
+.back-view {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+.cards.mismatch {
+    animation: mismatch-shake .34s ease-in-out;
+}
+
+@keyframes matched-pulse {
+    0%, 100% {
+        scale: 1;
+    }
+    45% {
+        scale: 1.045;
+        box-shadow: 2px 4px 0 rgba(102, 125, 86, .16), 0 0 12px rgba(159, 172, 140, .48), inset 0 0 0 2px rgba(255, 255, 255, .78);
+    }
+}
+
+@keyframes mismatch-shake {
+    0%, 100% { translate: 0 0; }
+    20%, 60% { translate: -3px 0; }
+    40%, 80% { translate: 3px 0; }
+}
+
+.game-footer {
+    margin-top: 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.message {
+    min-height: 1.2em;
+    color: #665773;
+    font-weight: 700;
+}
+
+.victory-overlay[hidden] {
+    display: none;
+}
+
+.victory-overlay:not([hidden]) {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    display: grid;
+    place-items: center;
+    padding: 16px;
+    background: rgba(62, 52, 76, .32);
+    animation: victory-dim .2s ease-out both;
+}
+
+.victory-panel {
+    width: min(100%, 460px);
+    padding: 20px clamp(16px, 5vw, 30px) 24px;
+    border: 3px solid #9c83bd;
+    border-radius: 3px;
+    color: #51445f;
+    text-align: center;
+    background: #F8F0DE;
+    box-shadow: 0 7px 0 rgba(81, 68, 95, .2), 0 16px 34px rgba(53, 43, 67, .24), inset 0 0 0 4px rgba(185, 168, 217, .18);
+    animation: victory-arrive .36s cubic-bezier(.2, .72, .25, 1) both;
+}
+
+.victory-ornament {
+    margin-bottom: 8px;
+    color: #927cae;
+    font-size: 20px;
+    letter-spacing: .25em;
+}
+
+.victory-title {
+    font-family: "Courier New", Courier, monospace;
+    font-size: clamp(1.2rem, 6vw, 1.75rem);
+    line-height: 1.2;
+    letter-spacing: .04em;
+}
+
+.victory-copy {
+    margin: 10px auto 18px;
+    max-width: 34ch;
+    color: #72647a;
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.45;
+}
+
+.play-again {
+    min-height: 46px;
+    padding: 10px 24px;
+    border: 2px solid #806b9d;
+    border-radius: 3px;
+    color: #51445f;
+    background: #e8def2;
+    box-shadow: 0 4px 0 #b9a8d9, inset 0 0 0 2px rgba(255, 255, 255, .65);
+    font: 700 1rem "Courier New", Courier, monospace;
+    letter-spacing: .06em;
+    cursor: pointer;
+}
+
+.play-again:hover {
+    background: #ddd1ee;
+}
+
+.play-again:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 #b9a8d9, inset 0 0 0 2px rgba(255, 255, 255, .65);
+}
+
+.play-again:focus-visible {
+    outline: 3px solid #51445f;
+    outline-offset: 4px;
+}
+
+.restart {
+    padding: 10px 24px;
+    border: 2px solid #9c88bd;
+    border-radius: 5px;
+    color: #51445f;
+    background: #e7def2;
+    box-shadow: 0 3px 0 #b9a8d9;
+    font: 700 1rem Georgia, "Times New Roman", serif;
+    cursor: pointer;
+}
+
+.restart:hover {
+    background: #ded2ee;
+}
+
+.restart:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 #b9a8d9;
+}
+
+.restart:focus-visible {
+    outline: 3px solid #74618d;
+    outline-offset: 3px;
+}
+
+.cards:focus-visible {
+    z-index: 2;
+    outline: 3px solid #76628f;
+    outline-offset: 3px;
+}
+
+@keyframes gentle-drift {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+@keyframes victory-arrive {
+    from { opacity: 0; transform: translateY(8px) scale(.97); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes victory-dim {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Keep the fixed-size five-column cards inside the panel on tablet widths. */
+@media (min-width: 681px) and (max-width: 755px) {
+    .memory-card {
+        width: 100%;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .cards {
+        justify-self: center;
+    }
+}
+
+@media (max-width: 680px) {
+    body {
+        padding: 20px 12px;
+    }
+
+    .game-panel {
+        width: min(100%, 520px);
+        padding: 24px clamp(12px, 4vw, 24px) 22px;
+    }
+
+    .game-hud {
+        gap: 8px;
+    }
+
+    .memory-card {
+        width: 100%;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: clamp(4px, 2vw, 10px);
+    }
+
+    .cards {
+        width: 100%;
+        padding: clamp(3px, 1.2vw, 8px);
+    }
+}
+
+@media (max-width: 800px) {
+    .ambient-decor {
+        display: none;
+    }
+}
+
+@media (max-width: 360px) {
+    .game-panel {
+        padding-right: 10px;
+        padding-left: 10px;
+    }
+
+    .memory-card {
+        gap: 3px;
+    }
+
+    .game-hud {
+        gap: 5px;
+    }
+
+    .hud-stat {
+        padding: 9px 3px;
+    }
+
+    .hud-label {
+        font-size: .6rem;
+        letter-spacing: .07em;
+    }
+
+    .hud-value,
+    .hud-value.count {
+        font-size: .92rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cards,
+    .cards::before,
+    .cards::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .ambient-mark,
+    .victory-panel,
+    .victory-overlay:not([hidden]) {
+        animation: none !important;
+    }
+
+    .cards:active {
+        scale: 1;
+    }
+
+    .cards:not(.flip):not(.matched):hover {
+        transform: none;
+    }
+}
